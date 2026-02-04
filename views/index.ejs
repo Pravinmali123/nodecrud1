@@ -1,0 +1,28 @@
+
+<form action="/getData">
+   Name: <input type="text" name="name" value="<%= (editid) ? editid.name : "" %>"> <br><br>
+    Surname:  <input type="text" name="surname"  value="<%= (editid) ? editid.surname : "" %>">   <br><br>
+    <input type="submit">
+</form>
+
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Surname</th>
+        <th>delete</th>
+        <th>Update</th>
+    </tr>
+<tbody>
+
+<% list.map((item, index) => { %>
+    <tr>
+        <td><%= item.name %></td>
+        <td><%= item.surname %></td>
+        <td><button><a href="/deletedata/<%= index %>">delete</a></button></td>
+        <td><button><a href="/updatedata/<%= index %>">Update</a></button></td>
+    </tr>
+<% }) %>
+
+</tbody>
+</table>
