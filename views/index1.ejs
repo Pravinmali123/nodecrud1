@@ -1,0 +1,34 @@
+<h1>Form Page</h1>
+
+<form action="/newdata">
+   Name:- <input type="text" name="name" id="" value="<%= (edit) ? edit.name: ""  %>"> <br><br>
+   Mobaile No.:- <input type="number" name="mobaile" id=""  value="<%= (edit) ? edit.mobaile: ""  %>"> <br><br>
+   Email:- <input type="text" name="email" id="" value="<%= (edit) ? edit.email: ""  %>"> <br><br>
+<button type="submit">Submit</button>
+
+</form>
+
+<table border="1">
+   <tr>
+      <th>Name</th>
+      <th>Mobail No.</th>
+      <th>Email</th>
+        <th>Delete</th>
+   <th>Update</th>
+   </tr>
+
+   <tbody>
+   <% allData.map((i, index) =>{%>
+      <tr>
+         <td><%= i.name %></td>
+         <td><%= i.mobaile %></td>
+         <td><%= i.email %></td>
+         <td><a href="/deletedata/<%= index %>">Delete</a></td>
+         <td><a href="/editdata/<%= index %>">Edit</a></td>
+      </tr>
+      <%})
+   %>
+   </tbody>
+ 
+
+</table>
